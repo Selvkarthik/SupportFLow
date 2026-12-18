@@ -1,4 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.session import get_db
 
 app = FastAPI(
     title="SupportFlow AI",
@@ -10,3 +14,8 @@ app = FastAPI(
 @app.get("/health")
 async def health_check():
     return {"status": "healthy", "service": "supportflow-ai"}
+
+@app.get("/health/db")
+async def database_health(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(text("SELECT 1"))
+    return {"database" : "connected", "result" : result.scalar_one()}
