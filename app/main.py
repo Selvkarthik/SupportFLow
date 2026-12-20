@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Depends
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+from typing import Annotated
 
 from app.db.session import get_db
 
@@ -15,7 +16,8 @@ app = FastAPI(
 async def health_check():
     return {"status": "healthy", "service": "supportflow-ai"}
 
+
 @app.get("/health/db")
-async def database_health(db: AsyncSession = Depends(get_db)):
+async def database_health(db: Annotated[AsyncSession, Depends(get_db)]):
     result = await db.execute(text("SELECT 1"))
-    return {"database" : "connected", "result" : result.scalar_one()}
+    return {"database": "connected", "result": result.scalar_one()}

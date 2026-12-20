@@ -37,3 +37,25 @@ jobs:
 
       - name: Pytest
         run: uv run pytest
+
+    env:
+      POSTGRES_DB: supportflow_test
+      POSTGRES_USER: supportflow
+      POSTGRES_PASSWORD: ci_password_only
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: 5432
+
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: supportflow_test
+          POSTGRES_USER: supportflow
+          POSTGRES_PASSWORD: ci_password_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U supportflow -d supportflow_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10

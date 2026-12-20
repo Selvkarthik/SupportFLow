@@ -10,7 +10,8 @@ def test_health_check():
     assert response.status_code == 200
     assert response.json() == {"status": "healthy", "service": "supportflow-ai"}
 
+
 def test_health_db_check():
     response = client.get("/health/db")
     assert response.status_code == 200
-    assert response.json() == {"database" : "connected", "result" : 1}
+    assert response.json() == {"database": "connected", "result": 1}
